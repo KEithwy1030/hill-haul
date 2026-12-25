@@ -33,7 +33,7 @@ button:disabled{opacity:.45;cursor:default}
 #gasBtn{right:14px;background:linear-gradient(180deg,#8be04e,#4caf2f);width:124px}
 .pedal small{display:block;font-size:13px;font-weight:900}
 .pedal.on{filter:brightness(1.3);transform:translateY(3px)}
-#hint{position:absolute;z-index:6;top:19%;left:50%;transform:translateX(-50%);font-size:clamp(19px,4.5vw,30px);font-weight:900;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.4);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .25s}
+#hint{position:absolute;z-index:6;top:19%;left:50%;transform:translateX(-50%);font-size:clamp(18px,4.5vw,29px);font-weight:900;color:#fff;background:rgba(43,29,58,.55);padding:6px 20px;border-radius:999px;text-shadow:0 2px 0 rgba(0,0,0,.45);pointer-events:none;white-space:nowrap;opacity:0;transition:opacity .25s;max-width:94vw}
 #toast{position:absolute;z-index:30;top:64px;left:50%;transform:translateX(-50%) translateY(-16px);background:#3a2418;color:#ffd23f;font-weight:900;font-size:17px;padding:10px 20px;border-radius:999px;border:3px solid #ffd23f;opacity:0;pointer-events:none;transition:all .3s;white-space:nowrap;max-width:94vw}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .panel{position:absolute;z-index:10;left:50%;transform:translateX(-50%);background:rgba(255,246,227,.97);border:4px solid #3a2418;border-radius:24px;box-shadow:0 8px 0 rgba(58,36,24,.55);padding:14px 16px;color:#3a2418;text-align:center}
@@ -215,12 +215,12 @@ const I18N={
   hintGas:'按住油门 →',hintJump:'飞起来! 油门抬头 · 刹车低头',hintCargo:'⚠️ 货物要掉了!',
   flipTxt:'360° 翻转!',rescueTxt:'救回来了!',lowFuel:'⛽ 油快没了!',gasStation:'⛽ 加油站 停下加油',
   refueled:'⛽ 加满!',newCar:'🎉 解锁新车!',best:'最佳',meters:'米',max:'满级',owned:'使用中',use:'使用',
-  engine:'引擎',tire:'轮胎',bed:'货厢',susp:'悬挂',engineD:'动力更强',tireD:'抓地更稳',bedD:'货厢更高',suspD:'落地更稳',
+  engine:'引擎',tire:'轮胎',bed:'货厢',susp:'悬挂',engineD:'动力更强',tireD:'抓地更稳',bedD:'货厢更高·绑带更牢',suspD:'落地更稳',
   resetQ:'再点一次确认重置',resetDone:'已重置',copied:'链接已复制!',adDone:'🎁 奖励到账',locked:'先送达上一站解锁',
   dailyDone:'📅 今日已送达!',closeCall:'险胜冲线!',perfect:'货物全好!',halfNote:'失败金币减半',
   cargoGone:'货物全掉光了!',cargoGoneSub:'一件都没剩…看广告可捡回一半货物继续',
   strandedSub:'油箱见底啦 — 看广告扶正并加油,或结算拿一半金币',crashedSub:'看广告扶正继续,或结算拿一半金币',
-  rescue:'救援',stuckHint:'🆘 卡住了?按刹车倒车,或点救援!',rescued:'🆘 救援成功!',
+  rescue:'救援',strapLoose:'⚠️ 绑带松了!',strapWarn:'⚠️ 货物晃动!松油门稳住!',launch:'🚀 飞跃!',stuckHint:'🆘 卡住了?按刹车倒车,或点救援!',rescued:'🆘 救援成功!',
   shareFail:'分享未完成,奖励未发放',dailyRoute:'📅 每日路线',cargoNote:'货物完好率决定报酬'},
  en:{title:'🚚 Hill Haul',sub:"Don't drop it · Don't flip!",start:'▶ GO!',garage:'Garage',upgrade:'Upgrade',ach:'Awards',daily:'Daily',
   brake:'BRAKE',gas:'GAS',again:'Next delivery',revive:'Flip me back',giveup:'Settle',share:'Share for reward',ad:'Ad',
@@ -229,12 +229,12 @@ const I18N={
   hintGas:'Hold GAS →',hintJump:'Airborne! GAS = nose up · BRAKE = nose down',hintCargo:'⚠️ Cargo slipping!',
   flipTxt:'360° FLIP!',rescueTxt:'Saved it!',lowFuel:'⛽ Low fuel!',gasStation:'⛽ Gas station — stop to refuel',
   refueled:'⛽ Full tank!',newCar:'🎉 New truck!',best:'Best',meters:'m',max:'MAX',owned:'In use',use:'Use',
-  engine:'Engine',tire:'Tires',bed:'Cargo bed',susp:'Suspension',engineD:'More power',tireD:'More grip',bedD:'Taller bed',suspD:'Softer landing',
+  engine:'Engine',tire:'Tires',bed:'Cargo bed',susp:'Suspension',engineD:'More power',tireD:'More grip',bedD:'Taller bed · stronger straps',suspD:'Softer landing',
   resetQ:'Tap again to reset',resetDone:'Reset done',copied:'Link copied!',adDone:'🎁 Reward claimed',locked:'Deliver previous route first',
   dailyDone:'📅 Daily done!',closeCall:'Photo finish!',perfect:'Perfect cargo!',halfNote:'Fail = half coins',
   cargoGone:'All cargo lost!',cargoGoneSub:'Nothing left… watch an ad to recover half the cargo',
   strandedSub:'Tank is empty — watch an ad to refuel and continue, or settle for half coins',crashedSub:'Watch an ad to flip back and continue, or settle for half coins',
-  rescue:'Rescue',stuckHint:'🆘 Stuck? Hold BRAKE to reverse, or tap Rescue!',rescued:'🆘 Rescued!',
+  rescue:'Rescue',strapLoose:'⚠️ Strap slipped!',strapWarn:'⚠️ Cargo shaking! Ease off!',launch:'🚀 Launch!',stuckHint:'🆘 Stuck? Hold BRAKE to reverse, or tap Rescue!',rescued:'🆘 Rescued!',
   shareFail:'Share not completed — no reward',dailyRoute:'📅 Daily route',cargoNote:'Pay depends on cargo intact'}
 };
 const t=k=>(I18N[lang]&&I18N[lang][k])||I18N.zh[k]||k;
@@ -255,20 +255,20 @@ const BIOMES=[
   sky:['#3a1428','#7a2438','#c85a3a'],far:'#5a2438',near:'#42202e',ground:'#4a2c30',dirt:'#33191f',road:'#6e4448',tree:'🪨'}];
 const CARS=[
  {zh:'小皮卡',en:'Pickup',icon:'🛻',color:'#e5484d',cab:'#ffd9d9',cost:0,pow:1,grip:1,bed:1,wheel:14,body:0},
- {zh:'邮政车',en:'Mail Van',icon:'🚐',color:'#3a86ff',cab:'#d6e9ff',cost:300,pow:1.06,grip:1.05,bed:1.1,wheel:14,body:1},
- {zh:'农场车',en:'Farm Truck',icon:'🚜',color:'#4caf2f',cab:'#e2ffd6',cost:900,pow:1.12,grip:1.12,bed:1.05,wheel:17,body:0},
- {zh:'越野吉普',en:'Jeep',icon:'🚙',color:'#ff8c42',cab:'#ffe6d0',cost:1800,pow:1.18,grip:1.2,bed:0.95,wheel:17,body:2},
- {zh:'冰淇淋车',en:'Ice Cream',icon:'🍦',color:'#ff7bac',cab:'#ffe3ee',cost:3000,pow:1.22,grip:1.15,bed:1.2,wheel:15,body:1},
- {zh:'消防车',en:'Fire Truck',icon:'🚒',color:'#d62828',cab:'#ffd9d9',cost:4500,pow:1.3,grip:1.18,bed:1.25,wheel:16,body:1},
- {zh:'沙漠怪兽',en:'Monster',icon:'👾',color:'#8338ec',cab:'#ead9ff',cost:7000,pow:1.38,grip:1.3,bed:1.1,wheel:21,body:2},
- {zh:'黄金快递',en:'Gold Haul',icon:'👑',color:'#ffb703',cab:'#fff3c4',cost:10000,pow:1.45,grip:1.32,bed:1.3,wheel:16,body:0},
- {zh:'火箭车',en:'Rocket',icon:'🚀',color:'#06d6a0',cab:'#d2fff2',cost:15000,pow:1.6,grip:1.25,bed:1.05,wheel:15,body:2},
- {zh:'坦克货车',en:'Tank Haul',icon:'🛡️',color:'#5a6e46',cab:'#e6eed9',cost:22000,pow:1.55,grip:1.45,bed:1.4,wheel:18,body:1},
- {zh:'彩虹车',en:'Rainbow',icon:'🌈',color:'#ff5d8f',cab:'#ffffff',cost:32000,pow:1.7,grip:1.5,bed:1.45,wheel:17,body:0},
- {zh:'传奇车王',en:'Legend',icon:'🏆',color:'#22223b',cab:'#ffd23f',cost:45000,pow:1.85,grip:1.6,bed:1.55,wheel:18,body:2}];
+ {zh:'邮政车',en:'Mail Van',icon:'🚐',color:'#3a86ff',cab:'#d6e9ff',cost:250,pow:1.06,grip:1.05,bed:1.1,wheel:14,body:1},
+ {zh:'农场车',en:'Farm Truck',icon:'🚜',color:'#4caf2f',cab:'#e2ffd6',cost:700,pow:1.12,grip:1.12,bed:1.05,wheel:17,body:0},
+ {zh:'越野吉普',en:'Jeep',icon:'🚙',color:'#ff8c42',cab:'#ffe6d0',cost:1300,pow:1.18,grip:1.2,bed:0.95,wheel:17,body:2},
+ {zh:'冰淇淋车',en:'Ice Cream',icon:'🍦',color:'#ff7bac',cab:'#ffe3ee',cost:2200,pow:1.22,grip:1.15,bed:1.2,wheel:15,body:1},
+ {zh:'消防车',en:'Fire Truck',icon:'🚒',color:'#d62828',cab:'#ffd9d9',cost:3600,pow:1.3,grip:1.18,bed:1.25,wheel:16,body:1},
+ {zh:'沙漠怪兽',en:'Monster',icon:'👾',color:'#8338ec',cab:'#ead9ff',cost:5000,pow:1.38,grip:1.3,bed:1.1,wheel:21,body:2},
+ {zh:'黄金快递',en:'Gold Haul',icon:'👑',color:'#ffb703',cab:'#fff3c4',cost:7200,pow:1.45,grip:1.32,bed:1.3,wheel:16,body:0},
+ {zh:'火箭车',en:'Rocket',icon:'🚀',color:'#06d6a0',cab:'#d2fff2',cost:10000,pow:1.6,grip:1.25,bed:1.05,wheel:15,body:2},
+ {zh:'坦克货车',en:'Tank Haul',icon:'🛡️',color:'#5a6e46',cab:'#e6eed9',cost:13500,pow:1.55,grip:1.45,bed:1.4,wheel:18,body:1},
+ {zh:'彩虹车',en:'Rainbow',icon:'🌈',color:'#ff5d8f',cab:'#ffffff',cost:17500,pow:1.7,grip:1.5,bed:1.45,wheel:17,body:0},
+ {zh:'传奇车王',en:'Legend',icon:'🏆',color:'#22223b',cab:'#ffd23f',cost:22000,pow:1.85,grip:1.6,bed:1.55,wheel:18,body:2}];
 const UPGRADES=[
  {id:'engine',icon:'⚙️'},{id:'tire',icon:'🛞'},{id:'bed',icon:'📦'},{id:'susp',icon:'🌀'}];
-const UP_MAX=8, upCost=lv=>Math.round(150*Math.pow(1.9,lv));
+const UP_MAX=8, upCost=lv=>Math.round(120*Math.pow(1.65,lv));
 const LOADS=[{n:3,mult:0.8},{n:5,mult:1},{n:8,mult:1.5}];
 const ACH=[
  ['first','🚚','首单送达','First delivery',s=>s.deliveries>=1,30],
@@ -397,20 +397,22 @@ let terrain=null;
 function buildTerrain(seed,biome,fork,destM,firstRun){
   const rnd=mulberry(seed);
   const ph=[rnd()*6.28,rnd()*6.28,rnd()*6.28,rnd()*6.28];
-  const amp=biome.amp*(fork?1.08:0.85)*(firstRun?0.55:1);
+  const amp=biome.amp*(fork?1.08:0.85)*(firstRun?0.42:1);
   const destX=destM*PX_PER_M;
   const bumps=[]; { let bx=1300+rnd()*700;
-    while(bx<destX-700){ bumps.push({x:bx,h:62+rnd()*30}); bx+=1350+rnd()*850; } }
+    while(bx<destX-700){ bumps.push({x:bx,h:(62+rnd()*30)*(firstRun?0.45:1)}); bx+=1350+rnd()*850; } }
   // 翻转飞跃台:缓坡上冲 + 唇口陡降,高速冲出获得足够滞空做360
-  const ramps=[]; if(firstRun||fork){ let rx=firstRun?2250:2600+rnd()*700;
-    while(rx<destX-900){ ramps.push({x:rx,h:(firstRun?92:138+rnd()*34)}); rx+=1750+rnd()*750; } }
+  const ramps=[]; if(!firstRun){ let rx=fork?2450+rnd()*500:3400+rnd()*600;
+    while(rx<destX-850){ ramps.push({x:rx,h:fork?205+rnd()*35:180+rnd()*30});
+      rx+=fork?1650+rnd()*650:2300+rnd()*700; } }
   function raw(x){
     const prog=clamp(x/destX,0,1), grow=0.45+0.75*prog;
     let y=(Math.sin(x/1240*6.283+ph[0])*122+Math.sin(x/560*6.283+ph[1])*48+
            Math.sin(x/290*6.283+ph[2])*17+Math.sin(x/140*6.283+ph[3])*5)*amp*grow;
     for(const r of ramps){
-      if(x>r.x-300&&x<=r.x){ const rt=(x-(r.x-300))/300; y+=r.h*Math.pow(rt,1.8); } // 唇口有仰角,冲出带初速
-      else if(x>r.x&&x<r.x+260) y+=r.h*Math.exp(-(x-r.x)/34);
+      const L=520;
+      if(x>r.x-L&&x<=r.x){ const rt=(x-(r.x-L))/L; y+=r.h*Math.pow(rt,2.15); } // 长缓坡上冲,唇口仰角出射
+      else if(x>r.x&&x<r.x+320) y+=r.h*Math.exp(-(x-r.x)/26); // 唇后陡降成落差,滞空≥1s
     }
     for(const b of bumps){ const d=(x-b.x)/88; if(d>-2.5&&d<2.5) y+=Math.exp(-d*d)*b.h*amp; } // 飞跃小跳台
     return y;
@@ -424,7 +426,7 @@ function buildTerrain(seed,biome,fork,destM,firstRun){
     return y;
   };
   // 坡度封顶:采样后双向限斜率,杜绝近垂直墙(卡死/撞墙翻车),飞跃坡保留
-  const maxSlope=firstRun?0.85:(fork?1.02:0.92), STEP=10, X0=-600;
+  const maxSlope=firstRun?0.62:(fork?1.04:0.92), STEP=10, X0=-600;
   const N=Math.ceil((destX+1400-X0)/STEP), hs=new Float64Array(N);
   for(let i=0;i<N;i++) hs[i]=height(X0+i*STEP);
   const maxD=maxSlope*STEP;
@@ -460,13 +462,14 @@ const CARGO_ICONS=['📦','🍎','🧸','💊','🥚','🍰','📚','🎁'];
 function stats(){
   const c=CARS[save.car];
   return {pow:c.pow*(1+save.up.engine*0.09), grip:c.grip*(1+save.up.tire*0.08),
-    bedH:(32+save.up.bed*3.6)*c.bed, susp:1+save.up.susp*0.1, wheel:c.wheel, car:c};
+    bedH:(32+save.up.bed*3.6)*c.bed, susp:1+save.up.susp*0.1, wheel:c.wheel, car:c,
+    strap:1+save.up.bed*0.38+Math.max(0,c.bed-1)*0.9};
 }
 function newRun(opts){
   opts=opts||{};
   const biome=BIOMES[opts.biome!=null?opts.biome:save.biome];
   const firstRun=save.runs===0 && !opts.daily;
-  const destM=opts.destM||(firstRun?760:biome.dist);
+  const destM=opts.destM||(firstRun?460:biome.dist);
   const seed=opts.seed!=null?opts.seed:(Q.get('seed')?parseInt(Q.get('seed'),10):Math.floor(Math.random()*1e9));
   terrain=buildTerrain(seed,biome,save.fork,destM,firstRun);
   const st=stats();
@@ -477,14 +480,15 @@ function newRun(opts){
   for(let i=0;i<n;i++){
     const col=i%3, row=Math.floor(i/3);
     cargo.push({x:car.x-36+col*17,y:car.y+18+row*17,vx:0,vy:0,angle:0,angVel:0,
-      icon:CARGO_ICONS[i%CARGO_ICONS.length],lost:false,atRisk:0,riskArmed:false});
+      icon:CARGO_ICONS[i%CARGO_ICONS.length],lost:false,atRisk:0,riskArmed:false,
+      col:col,row:row,homeLx:-36+col*17,homeLy:17+row*17,loose:false,warn:0,calm:0});
   }
   particles=[]; floats=[];
   run={seed,biome,fork:save.fork,load:save.load,daily:!!opts.daily,firstRun,destM,
-    fuel:firstRun?150:100,maxFuel:firstRun?150:100,flips:0,flipCoins:0,rescueCoins:0,
+    fuel:firstRun?130:100,maxFuel:firstRun?130:100,flips:0,flipCoins:0,rescueCoins:0,
     maxX:car.x,revived:false,doubled:false,settled:false,lowFuelWarned:false,
     jumpHinted:false,gasHinted:false,coinsEarned:0,success:false,closeCall:false,
-    stuckTime:0,stuckHinted:false,rescueCd:0,safeX:120,safeTimer:0,fuel0Time:0,rescuePaid:0,progX:120,progTimer:0};
+    stuckTime:0,stuckHinted:false,rescueCd:0,safeX:120,safeTimer:0,fuel0Time:0,rescuePaid:0,progX:120,progTimer:0,boosted:new Set(),physTime:0,maxAir:0};
   camX=car.x-W*0.36; camY=car.y-H*0.40;
   runTime=0; timeScale=1; slowTimer=0;
   mode='play';
@@ -506,7 +510,8 @@ function toMenu(){
   cargo=[]; const n=LOADS[save.load].n;
   for(let i=0;i<n;i++){ const col=i%3,row=Math.floor(i/3);
     cargo.push({x:car.x-36+col*17,y:car.y+18+row*17,vx:0,vy:0,angle:0,angVel:0,
-      icon:CARGO_ICONS[i%CARGO_ICONS.length],lost:false,atRisk:0}); }
+      icon:CARGO_ICONS[i%CARGO_ICONS.length],lost:false,atRisk:0,
+      col:col,row:row,homeLx:-36+col*17,homeLy:17+row*17,loose:false,warn:0,calm:0}); }
   run=null; particles=[]; floats=[];
   setDrivingUI(false);
   camX=car.x-W*0.5; camY=car.y-H*0.82; // 车居中偏上,不被菜单面板裁切
@@ -529,7 +534,7 @@ function burst(x,y,n,colors,speed,life,size,grav){
 }
 
 /* ============ 物理(双轮悬挂刚体) ============ */
-const GRAV=1010;
+const GRAV=880;
 function wheelWorld(localX){
   const st=stats(), cos=Math.cos(car.angle), sin=Math.sin(car.angle);
   return {x:car.x+localX*cos-(-16)*sin, y:car.y+localX*sin+(-16)*cos, r:st.wheel};
@@ -570,7 +575,7 @@ function stepPhysics(dt){
       if(gas) drive=820*st.pow*grip*(0.25+0.75*car.throttle);
       if(brake) drive=(vt>25?-900:-430)*grip*Math.min(1.25,st.pow);
       // 滚动阻力 + 侧向抓地(抑制滑动)
-      drive-=vt*0.7+Math.max(0,vt-260)*4.2;
+      drive-=vt*0.7+Math.max(0,vt-260)*3.1;
       car.vx+=tx*drive*dt; car.vy+=ty*drive*dt;
       car.angVel+=(rx*(ty*drive)-ry*(tx*drive))*dt*0.00003;
       // 尘土
@@ -590,22 +595,41 @@ function stepPhysics(dt){
   }
   const wasGrounded=car.grounded;
   car.grounded=contacts>0;
+  if(wasGrounded&&!car.grounded&&playing&&run&&car.vy>55&&car.vx>165){
+    for(const r of (terrain.ramps||[])){
+      if(Math.abs(car.x-r.x)<110&&!run.boosted.has(r.x)){
+        run.boosted.add(r.x);
+        car.vy+=215; car.vx+=45;
+        addFloat(car.x,car.y+80,t('launch'),'#aee9ff',26); SFX.flip();
+        burst(car.x,car.y-6,26,['#ffffff','#ffd23f','#aee9ff'],230,0.7,5,300);
+        break;
+      }
+    }
+  }
   // 空中姿态控制:油门抬头 / 刹车低头(Hill Climb 式)
   if(!car.grounded){
-    if(gas) car.angVel+=26*dt;
-    if(brake) car.angVel-=26*dt;
+    if(gas) car.angVel+=40*dt;
+    if(brake) car.angVel-=40*dt;
     car.airTime+=dt;
     car.airAngle+=car.angVel*dt;
-    if(Math.abs(car.airAngle)>4.4&&!car.flipPending){ // 接近一圈:慢动作
+    if(Math.abs(car.airAngle)>5.1&&!car.flipPending){ // 约300°:慢动作+待判定
       car.flipPending=true; timeScale=0.35; slowTimer=0.55; SFX.flip();
     }
     if(run&&car.airTime>0.55&&!run.jumpHinted){ run.jumpHinted=true; showHint(t('hintJump'),2.4); }
   }else{
     if(!wasGrounded){ // 落地
-      const impact=clamp(-car.vyPrev||0,0,700);
+      const impact=clamp(-car.vyPrev||0,0,900);
+      // 大撞才震松绑带:重落地且姿态歪,或极端冲击;干净翻转落地不掉货
+      const landDa=Math.abs(Math.atan2(Math.sin(car.angle-Math.atan(terrain.slope(car.x))),Math.cos(car.angle-Math.atan(terrain.slope(car.x)))));
+      if(playing&&run&&!car.flipPending&&(impact>640||(impact>430&&landDa>0.75))){
+        let broke=0;
+        for(const b of cargo){ if(!b.lost&&!b.loose&&b.row>=1&&broke<2){ b.loose=true; b.warn=0; broke++;
+          b.vy+=120; b.vx-=car.vx*0.25; } }
+        if(broke){ addFloat(car.x,car.y+92,t('strapLoose'),'#ff8a8a',26); SFX.warn(); shake=Math.max(shake,7); }
+      }
       if(impact>170){ SFX.land(impact/1600); shake=Math.min(7,impact/90);
         burst(car.x,terrain.height(car.x)+6,Math.round(impact/22),['#d9c39a','#fff3d6','#c9a86a'],190,0.6,5,420); }
-      if(car.flipPending&&Math.abs(Math.cos(car.angle))>0.35&&Math.cos(car.angle)>0){
+      if(car.flipPending&&Math.cos(car.angle)>0.12){ // 落地姿态宽容:车头朝上81°内都算
         // 360 翻转落地成功
         const bonus=100+(run?run.flips*50:0);
         if(run){ run.flips++; run.flipCoins+=bonus; }
@@ -625,8 +649,8 @@ function stepPhysics(dt){
   // 空气阻力 / 角阻尼
   car.vx*=Math.pow(0.55,dt*0.28); car.vy*=Math.pow(0.55,dt*0.10);
   car.angVel*=Math.pow(0.4,dt*(car.grounded?1.5:0.10));
-  car.angVel=clamp(car.angVel,-9,9);
-  car.vx=clamp(car.vx,-360,540); car.vy=clamp(car.vy,-900,760);
+  car.angVel=clamp(car.angVel,-11,11);
+  car.vx=clamp(car.vx,-360,585); car.vy=clamp(car.vy,-900,760);
   car.x+=car.vx*dt; car.y+=car.vy*dt; car.angle+=car.angVel*dt;
   if(car.x<60){ car.x=60; car.vx=Math.max(0,car.vx); }
   car.wheelRot+=car.vx*dt/Math.max(8,st.wheel);
@@ -637,6 +661,7 @@ function stepPhysics(dt){
   if(bellyHit){ car.y=terrain.height(car.x)+13; car.vy=Math.max(car.vy,0);
     car.vx*=0.92; car.angVel*=0.8; }
   if(roofHit&&playing){
+    for(const b of cargo) if(!b.lost) b.loose=true; // 翻车:绑带全松,货物洒出
     car.roofTime+=dt;
     if(Math.random()<0.4) burst(roofX,roofY,3,['#ffd23f','#ff8c42'],160,0.4,4,500);
     if(car.roofTime>0.55||(Math.cos(car.angle)<-0.5&&Math.hypot(car.vx,car.vy)<150&&car.roofTime>0.22)){
@@ -646,6 +671,7 @@ function stepPhysics(dt){
 
   stepCargo(dt,st);
   if(!playing||!run) return;
+  run.physTime+=dt; run.maxAir=Math.max(run.maxAir,car.airTime);
   run.maxX=Math.max(run.maxX,car.x);
   // 油量
   if(input.gas&&run.fuel>0) run.fuel=Math.max(0,run.fuel-dt*2.35);
@@ -696,41 +722,73 @@ function stepPhysics(dt){
 function stepCargo(dt,st){
   const cos=Math.cos(car.angle), sin=Math.sin(car.angle);
   const bedL=-48, bedR=6, floorY=8, wallTop=floorY+st.bedH;
+  const carLvX=car.vx*cos+car.vy*sin, carLvY=-car.vx*sin+car.vy*cos;
+  // 风险姿态:接地时车身倾斜>51°或角速度过大;正常坡面(≤46°)与颠簸不算
+  const tiltRisk=car.grounded&&cos<0.62;
+  const spinRisk=car.grounded&&Math.abs(car.angVel)>3.4;
   for(const b of cargo){
     if(b.lost) continue;
     b.vy-=GRAV*0.92*dt;
     b.x+=b.vx*dt; b.y+=b.vy*dt; b.angle+=b.angVel*dt;
-    // 转到车厢局部坐标做约束
     let dx=b.x-car.x, dy=b.y-car.y;
     let lx=dx*cos+dy*sin, ly=-dx*sin+dy*cos;
     let lvx=b.vx*cos+b.vy*sin, lvy=-b.vx*sin+b.vy*cos;
     let inBed=false;
-    if(lx>bedL-22&&lx<bedR+22&&ly<wallTop+30&&ly>floorY-26){
+    if(lx>bedL-34&&lx<bedR+34&&ly<wallTop+78&&ly>floorY-34){
       inBed=true;
-      if(ly<floorY+9){ ly=floorY+9; if(lvy<0)lvy*=-0.14; lvx=lerp(lvx,car.vx*cos+car.vy*sin,0.34); b.angVel*=0.6; }
-      lvy*=0.99; lvx=lerp(lvx,car.vx*cos+car.vy*sin,ly<floorY+20?0.10:0.03);
-      if(ly>wallTop&&cos>0.25) lvy-=230*dt; // 绑带:车正着时拉回,翻了就掉
-      if(lx<bedL+9&&ly<wallTop+3){ lx=bedL+9; if(lvx<0)lvx*=-0.3; }
-      if(lx>bedR-9&&ly<wallTop+3){ lx=bedR-9; if(lvx>0)lvx*=-0.3; }
+      if(!b.loose){
+        // 绑带:强弹簧拉回货位+阻尼,强度随货厢升级/车厢等级;空中翻转也绑得住
+        const k=95*st.strap;
+        lvx+=((b.homeLx-lx)*k-(lvx-carLvX)*8.5)*dt;
+        lvy+=((b.homeLy-ly)*k-(lvy-carLvY)*8.5)*dt;
+        const pull=Math.min(0.6,dt*(3.2+st.strap*1.6));
+        lx=lerp(lx,b.homeLx,pull); ly=lerp(ly,b.homeLy,pull);
+        lx=clamp(lx,b.homeLx-15,b.homeLx+15);
+        ly=clamp(ly,floorY+9,b.homeLy+25);
+        b.angVel*=0.7;
+      }else{
+        // 绑带已松:只剩货厢挡板,颠簸/倾斜就会掉出去
+        if(ly<floorY+9){ ly=floorY+9; if(lvy<0)lvy*=-0.14; lvx=lerp(lvx,carLvX,0.3); b.angVel*=0.6; }
+        if(lx<bedL+9&&ly<wallTop+3){ lx=bedL+9; if(lvx<0)lvx*=-0.3; }
+        if(lx>bedR-9&&ly<wallTop+3){ lx=bedR-9; if(lvx>0)lvx*=-0.3; }
+      }
       b.x=car.x+lx*cos-ly*sin; b.y=car.y+lx*sin+ly*cos;
       b.vx=lvx*cos-lvy*sin; b.vy=lvx*sin+lvy*cos;
-      b.angle=lerp(b.angle,car.angle,0.12);
+      b.angle=lerp(b.angle,car.angle,b.loose?0.05:0.16);
     }
-    // 货物将掉预警 / 救回
-    const risky=inBed&&(lx<bedL+11||ly>wallTop+3);
+    // 预警晃动 -> 救回窗口 -> 超时绑带才松(上层先松,货厢升级延长窗口)
     if(mode==='play'&&run){
-      if(risky&&!b.riskArmed){ b.riskArmed=true; b.atRisk=0; }
-      if(b.riskArmed){
-        b.atRisk+=dt;
-        if(b.atRisk>0.25&&b.atRisk<0.4) showHint(t('hintCargo'),1.4);
-        if(!risky&&lx>bedL+17&&ly<wallTop-4){
-          b.riskArmed=false;
-          if(b.atRisk>0.7&&run.rescuePaid<3){ run.rescuePaid++; const bonus=20; run.rescueCoins+=bonus; save.cargoSaved++; persist(); checkAch();
-            addFloat(b.x,b.y+44,t('rescueTxt')+' 🪙+'+bonus,'#7ee081',26); SFX.rescue();
-            burst(b.x,b.y+16,22,['#7ee081','#ffffff','#ffd23f'],200,0.7,5,420); }
+      const displaced=Math.hypot(lx-b.homeLx,ly-b.homeLy);
+      const risky=!b.loose&&inBed&&(tiltRisk||spinRisk||displaced>34);
+      const grace=1.15+save.up.bed*0.28+(2-b.row)*0.5+b.col*0.18;
+      if(risky){
+        b.warn+=dt;
+        if(b.warn>0.35){ b.riskArmed=true;
+          if(b.warn<0.52) showHint(t('strapWarn'),1.5); }
+        if(b.warn>grace){
+          b.loose=true; b.warn=0; b.riskArmed=false;
+          b.vy+=95; b.vx-=70*cos;
+          addFloat(b.x,b.y+46,t('strapLoose'),'#ff8a8a',24); SFX.warn();
         }
-        if(b.atRisk>4) b.riskArmed=false;
+      }else if(!b.loose){
+        if(b.riskArmed&&b.warn>0.7&&run.rescuePaid<3){
+          run.rescuePaid++; const bonus=20; run.rescueCoins+=bonus;
+          save.cargoSaved++; persist(); checkAch();
+          addFloat(b.x,b.y+44,t('rescueTxt')+' 🪙+'+bonus,'#7ee081',26); SFX.rescue();
+          burst(b.x,b.y+16,22,['#7ee081','#ffffff','#ffd23f'],200,0.7,5,420);
+        }
+        b.warn=Math.max(0,b.warn-dt*2.2);
+        if(b.warn<=0) b.riskArmed=false;
       }
+      // 松掉的货在车厢里稳住:自动重新绑好(救回)
+      if(b.loose&&inBed&&car.grounded&&cos>0.86&&Math.abs(car.vx)<275&&ly<wallTop+18){
+        b.calm+=dt;
+        if(b.calm>0.8){ b.loose=false; b.calm=0; b.warn=0;
+          if(run.rescuePaid<3){ run.rescuePaid++; const bonus=20; run.rescueCoins+=bonus;
+            save.cargoSaved++; persist(); checkAch();
+            addFloat(b.x,b.y+44,t('rescueTxt')+' 🪙+'+bonus,'#7ee081',26); }
+          SFX.rescue(); burst(b.x,b.y+16,20,['#7ee081','#ffffff'],180,0.6,5,420); }
+      }else b.calm=0;
     }
     // 掉出车厢落地 = 丢失
     const gy=terrain.height(b.x);
@@ -758,7 +816,7 @@ function settleCoins(success){
   const distM=Math.max(0,Math.round((run.maxX-120)/PX_PER_M));
   const alive=cargoAlive(), ratio=cargo.length?alive/cargo.length:0;
   if(alive===0) return {distM,alive,coins:Math.min(30,Math.floor(distM*0.03))}; // 掉光:只给跑腿零头
-  let coins=distM*0.12*(0.25+0.75*ratio)+alive*18+run.flipCoins+run.rescueCoins;
+  let coins=distM*0.16*(0.25+0.75*ratio)+alive*22+run.flipCoins+run.rescueCoins;
   coins=Math.round(coins*run.biome.mult*(run.fork?1.6:1)*LOADS[run.load].mult);
   if(!success) coins=Math.floor(coins/2);
   return {distM,alive,coins};
@@ -825,10 +883,11 @@ function revive(){
   car.angle=Math.atan(terrain.slope(car.x)); car.angVel=0; car.vx=0; car.vy=0;
   car.y=terrain.height(car.x)+46; car.roofTime=0; car.strand=0; car.airAngle=0; car.flipPending=false;
   if(run.fuel<35) run.fuel=35;
+  for(const b of cargo){ if(!b.lost){ b.loose=false; b.warn=0; b.calm=0; } }
   if(crashReason==='cargo'){ // 捡回一半货物
     let need=Math.ceil(cargo.length/2);
     for(const b of cargo){ if(need<=0)break; if(b.lost){ b.lost=false; need--;
-      b.x=car.x-30+need*14; b.y=car.y+30; b.vx=0; b.vy=0; b.angle=car.angle; } }
+      b.x=car.x-30+need*14; b.y=car.y+30; b.vx=0; b.vy=0; b.angle=car.angle; b.loose=false; b.warn=0; } }
   }
   setDrivingUI(true);
   run.revived=true; save.revives++; persist(); checkAch();
@@ -857,20 +916,62 @@ function drawScene(now){
   const sky=ctx.createLinearGradient(0,0,0,H);
   sky.addColorStop(0,biome.sky[0]); sky.addColorStop(0.6,biome.sky[1]); sky.addColorStop(1,biome.sky[2]);
   ctx.fillStyle=sky; ctx.fillRect(0,0,W,H);
-  // 日/月
+  // 日/月(矢量,统一扁平风)
   const sunX=W*0.8,sunY=H*0.16;
-  ctx.font='52px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
-  ctx.fillText(biome.id==='night'?'🌙':biome.id==='rain'?'🌧️':'☀️',sunX,sunY);
-  if(biome.id==='volcano'){ ctx.font='90px serif'; ctx.fillText('🌋',W*0.16,H*0.34); }
-  // 云 / 星
-  ctx.font='40px serif';
-  for(let i=0;i<7;i++){
-    const cx=((i*337-camX*0.08)%(W+240)+W+240)%(W+240)-120;
-    const cy=44+(i*53)%(H*0.24);
-    ctx.globalAlpha=biome.id==='night'?0.9:0.75;
-    ctx.fillText(biome.id==='night'?'✨':'☁️',cx,cy);
+  if(biome.id==='night'){
+    ctx.fillStyle='rgba(255,244,200,0.16)';
+    ctx.beginPath(); ctx.arc(sunX,sunY,58,0,6.283); ctx.fill();
+    ctx.fillStyle='#ffeeb8'; ctx.beginPath(); ctx.arc(sunX,sunY,30,0,6.283); ctx.fill();
+    ctx.fillStyle=biome.sky[0]; ctx.beginPath(); ctx.arc(sunX+15,sunY-8,25,0,6.283); ctx.fill();
+    ctx.fillStyle='rgba(255,255,255,0.9)';
+    for(let i=0;i<70;i++){ const sx=((i*173-camX*0.03)%(W+40)+W+40)%(W+40)-20;
+      const sy=(i*97)%(H*0.5); ctx.globalAlpha=0.35+((i*37)%10)/16;
+      ctx.beginPath(); ctx.arc(sx,sy,i%5===0?2.2:1.3,0,6.283); ctx.fill(); }
+    ctx.globalAlpha=1;
+  }else{
+    const glow=ctx.createRadialGradient(sunX,sunY,8,sunX,sunY,105);
+    glow.addColorStop(0,'rgba(255,236,160,0.85)'); glow.addColorStop(1,'rgba(255,236,160,0)');
+    ctx.fillStyle=glow; ctx.beginPath(); ctx.arc(sunX,sunY,105,0,6.283); ctx.fill();
+    ctx.fillStyle=biome.id==='rain'?'#d8e2ea':'#ffd94d';
+    ctx.beginPath(); ctx.arc(sunX,sunY,34,0,6.283); ctx.fill();
+    ctx.strokeStyle='rgba(58,36,24,0.35)'; ctx.lineWidth=3; ctx.stroke();
+  }
+  if(biome.id==='volcano'){ // 远景火山锥+熔岩光
+    const vx=W*0.15-((camX*0.05)%60), vy=H*0.66;
+    ctx.fillStyle='#4a2436'; ctx.beginPath();
+    ctx.moveTo(vx-150,vy); ctx.lineTo(vx-34,vy-190); ctx.lineTo(vx+34,vy-190); ctx.lineTo(vx+150,vy);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle='#ff7a3c'; ctx.beginPath();
+    ctx.moveTo(vx-34,vy-190); ctx.lineTo(vx+34,vy-190); ctx.lineTo(vx+12,vy-120); ctx.lineTo(vx-4,vy-150);
+    ctx.lineTo(vx-18,vy-118); ctx.closePath(); ctx.fill();
+    ctx.fillStyle='rgba(255,150,80,0.5)';
+    ctx.beginPath(); ctx.ellipse(vx,vy-196,30,8,0,0,6.283); ctx.fill();
+  }
+  // 远山(雪顶)视差层
+  drawMountains(biome);
+  // 三层云(矢量团云,不同视差/大小/透明度)
+  for(let layer=0;layer<3;layer++){
+    const par=[0.05,0.11,0.19][layer], sc=[0.65,0.95,1.35][layer];
+    ctx.globalAlpha=biome.id==='night'?0.16:[0.5,0.72,0.92][layer];
+    for(let i=0;i<6;i++){
+      const span=W+360;
+      const cx=(((i*431+layer*197-camX*par)%span)+span)%span-180;
+      const cy=34+layer*36+((i*61+layer*29)%Math.max(40,H*0.17));
+      drawCloud(cx,cy,sc,biome.id==='rain'?'#aebfcc':biome.id==='night'?'#8a90c8':'#ffffff');
+    }
   }
   ctx.globalAlpha=1;
+  // 飞鸟(晴空地貌)
+  if(biome.id==='hills'||biome.id==='desert'||biome.id==='snow'){
+    ctx.strokeStyle='rgba(58,36,24,0.55)'; ctx.lineWidth=2.4; ctx.lineCap='round';
+    for(let i=0;i<5;i++){
+      const bx=(((i*389+now*0.012-camX*0.06)%(W+160))+(W+160))%(W+160)-80;
+      const by=58+((i*47)%110)+Math.sin(now/420+i*1.7)*5, flap=Math.sin(now/160+i*2.1)*4;
+      ctx.beginPath();
+      ctx.moveTo(bx-11,by+flap); ctx.quadraticCurveTo(bx-4,by-5,bx,by);
+      ctx.quadraticCurveTo(bx+4,by-5,bx+11,by+flap); ctx.stroke();
+    }
+  }
   // 视差山层
   drawRidge(biome.far,0.22,H*0.62,64,0.0016,3.1);
   drawRidge(biome.near,0.45,H*0.74,46,0.0026,7.7);
@@ -896,6 +997,35 @@ function drawScene(now){
   }
   if(confettiTimer>0) drawConfetti(now);
 }
+function drawCloud(x,y,sc,color){
+  ctx.fillStyle=color; ctx.beginPath();
+  ctx.ellipse(x,y,44*sc,17*sc,0,0,6.283);
+  ctx.ellipse(x-30*sc,y+5*sc,28*sc,13*sc,0,0,6.283);
+  ctx.ellipse(x+32*sc,y+5*sc,30*sc,14*sc,0,0,6.283);
+  ctx.ellipse(x-6*sc,y-13*sc,27*sc,16*sc,0,0,6.283);
+  ctx.ellipse(x+18*sc,y-9*sc,21*sc,13*sc,0,0,6.283);
+  ctx.fill();
+}
+function drawMountains(biome){
+  const base=H*0.68, par=0.13, seg=300;
+  const i0=Math.floor((camX*par-160)/seg), i1=Math.ceil((camX*par+W+160)/seg);
+  for(let i=i0;i<=i1;i++){
+    let h=Math.imul(i+999,2654435761); h^=h>>>13; const r=(h>>>0)/4294967296;
+    const peakX=i*seg+r*110-camX*par, peakY=base-(120+r*150), half=150+r*90;
+    ctx.globalAlpha=biome.id==='night'?0.65:0.5;
+    ctx.fillStyle=biome.far; ctx.beginPath();
+    ctx.moveTo(peakX-half,base); ctx.lineTo(peakX,peakY); ctx.lineTo(peakX+half,base);
+    ctx.closePath(); ctx.fill();
+    if(biome.id!=='desert'&&biome.id!=='volcano'){
+      ctx.globalAlpha=0.85; ctx.fillStyle='#ffffff'; ctx.beginPath();
+      const capH=26+r*18, capW=half*(capH/(base-peakY));
+      ctx.moveTo(peakX-capW,peakY+capH); ctx.lineTo(peakX,peakY); ctx.lineTo(peakX+capW,peakY+capH);
+      ctx.lineTo(peakX+capW*0.4,peakY+capH*0.72); ctx.lineTo(peakX,peakY+capH*1.05);
+      ctx.lineTo(peakX-capW*0.45,peakY+capH*0.7); ctx.closePath(); ctx.fill();
+    }
+  }
+  ctx.globalAlpha=1;
+}
 function drawRidge(color,par,base,amp,freq,seed){
   ctx.fillStyle=color; ctx.beginPath(); ctx.moveTo(0,H);
   for(let sx=0;sx<=W;sx+=24){
@@ -903,6 +1033,17 @@ function drawRidge(color,par,base,amp,freq,seed){
     ctx.lineTo(sx,ridgeY(wx,seed,base,amp,freq));
   }
   ctx.lineTo(W,H); ctx.closePath(); ctx.fill();
+  // 山脊松林剪影(近层更密)
+  ctx.fillStyle='rgba(30,50,40,0.28)';
+  const step=par>0.3?74:118;
+  for(let sx=-(Math.floor(camX*par)%step);sx<W+step;sx+=step){
+    const wx=sx+camX*par, y=ridgeY(wx,seed,base,amp,freq)+4;
+    const th=(par>0.3?17:12)+((Math.floor(wx/step)*37)%9);
+    ctx.beginPath();
+    ctx.moveTo(sx-th*0.42,y); ctx.lineTo(sx,y-th); ctx.lineTo(sx+th*0.42,y);
+    ctx.closePath(); ctx.fill();
+    ctx.fillRect(sx-1.6,y-3,3.2,5);
+  }
 }
 function drawGround(biome,toSx,toSy){
   const x0=camX-80,x1=camX+W+80;
@@ -922,11 +1063,22 @@ function drawGround(biome,toSx,toSy){
   for(let x=x0;x<=x1;x+=14){ const sx=toSx(x),sy=toSy(terrain.height(x))+8;
     if(x===x0)ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy); }
   ctx.stroke();
-  // 地下岩层
+  // 地下岩层:条带+石块+根须
+  ctx.strokeStyle='rgba(0,0,0,0.10)'; ctx.lineWidth=13;
+  for(let band=0;band<4;band++){
+    ctx.beginPath();
+    for(let x=x0;x<=x1;x+=46){ const yy=toSy(terrain.height(x))+86+band*92+Math.sin(x/310+band*2.2)*13;
+      if(x===x0)ctx.moveTo(toSx(x),yy); else ctx.lineTo(toSx(x),yy); }
+    ctx.stroke();
+  }
   ctx.fillStyle='rgba(0,0,0,0.13)';
-  for(let i=Math.floor(x0/170);i<Math.ceil(x1/170);i++){
-    const r=segHash(i*3+11), rx=i*170+r*120, ry=terrain.height(rx)-50-r*190;
-    ctx.beginPath(); ctx.ellipse(toSx(rx),toSy(ry),16+r*30,7+r*9,0,0,6.283); ctx.fill();
+  for(let i=Math.floor(x0/120);i<Math.ceil(x1/120);i++){
+    const r=segHash(i*3+11), rx=i*120+r*88, ry=terrain.height(rx)-44-r*300;
+    ctx.beginPath(); ctx.ellipse(toSx(rx),toSy(ry),13+r*26,6+r*8,0,0,6.283); ctx.fill();
+    if(r>0.62){ ctx.strokeStyle='rgba(70,44,24,0.4)'; ctx.lineWidth=2.6; ctx.lineCap='round';
+      ctx.beginPath(); ctx.moveTo(toSx(rx),toSy(terrain.height(rx))+10);
+      ctx.quadraticCurveTo(toSx(rx)+14,toSy(terrain.height(rx))+34,toSx(rx)+4,toSy(terrain.height(rx))+58+r*30);
+      ctx.stroke(); }
   }
   // 路面虚线
   ctx.strokeStyle='rgba(255,255,255,0.65)'; ctx.lineWidth=3; ctx.setLineDash([16,20]);
@@ -934,29 +1086,126 @@ function drawGround(biome,toSx,toSy){
   for(let x=x0;x<=x1;x+=14){ const sx=toSx(x),sy=toSy(terrain.height(x));
     if(x===x0)ctx.moveTo(sx,sy); else ctx.lineTo(sx,sy); }
   ctx.stroke(); ctx.setLineDash([]);
+  // 路边草丛/石子(密度装饰)
+  ctx.lineCap='round';
+  for(let i=Math.floor(x0/86);i<Math.ceil(x1/86);i++){
+    const r=segHash(i*7+3), gx=i*86+r*56, gy=toSy(terrain.height(gx));
+    if(biome.id==='desert'||biome.id==='volcano'||biome.id==='snow'){
+      ctx.fillStyle='rgba(58,36,24,0.30)';
+      ctx.beginPath(); ctx.ellipse(toSx(gx),gy+11,6+r*7,3.5+r*3,0,0,6.283); ctx.fill();
+    }else{
+      ctx.strokeStyle=biome.id==='night'?'rgba(140,220,160,0.5)':'rgba(46,110,52,0.65)';
+      ctx.lineWidth=2.4;
+      for(let k=-1;k<=1;k++){ ctx.beginPath();
+        ctx.moveTo(toSx(gx)+k*4,gy+9);
+        ctx.quadraticCurveTo(toSx(gx)+k*6,gy-2,toSx(gx)+k*8+(r-0.5)*6,gy-8-r*7);
+        ctx.stroke(); }
+    }
+  }
 }
 function segHash(i){ let h=Math.imul(i+terrain.seed,2654435761); h^=h>>>13; return (h>>>0)/4294967296; }
+function drawTreeProp(biome,sx,sy,sc,r){
+  ctx.lineWidth=3; ctx.strokeStyle='rgba(58,36,24,0.75)'; ctx.lineJoin='round';
+  if(biome.id==='desert'){ // 仙人掌
+    ctx.fillStyle='#3e9e5f';
+    roundRect(sx-6*sc,sy-52*sc,12*sc,52*sc,6*sc); ctx.fill(); ctx.stroke();
+    roundRect(sx-22*sc,sy-38*sc,10*sc,22*sc,5*sc); ctx.fill(); ctx.stroke();
+    roundRect(sx+12*sc,sy-44*sc,10*sc,26*sc,5*sc); ctx.fill(); ctx.stroke();
+    ctx.fillStyle='#ff7bac'; ctx.beginPath(); ctx.arc(sx,sy-55*sc,5*sc,0,6.283); ctx.fill();
+    return;
+  }
+  if(biome.id==='volcano'){ // 焦黑枯树
+    ctx.strokeStyle='#2c1a20'; ctx.lineWidth=5*sc; ctx.lineCap='round';
+    ctx.beginPath(); ctx.moveTo(sx,sy); ctx.quadraticCurveTo(sx+4*sc,sy-30*sc,sx-2*sc,sy-54*sc);
+    ctx.moveTo(sx+1*sc,sy-34*sc); ctx.lineTo(sx-20*sc,sy-50*sc);
+    ctx.moveTo(sx,sy-42*sc); ctx.lineTo(sx+19*sc,sy-58*sc); ctx.stroke();
+    ctx.fillStyle='rgba(255,122,60,0.85)';
+    ctx.beginPath(); ctx.arc(sx-14*sc,sy-8*sc,3.4*sc,0,6.283); ctx.fill();
+    ctx.beginPath(); ctx.arc(sx+13*sc,sy-4*sc,2.6*sc,0,6.283); ctx.fill();
+    return;
+  }
+  // 树干
+  ctx.fillStyle='#8a6238';
+  roundRect(sx-4*sc,sy-30*sc,8*sc,30*sc,3*sc); ctx.fill(); ctx.stroke();
+  if(biome.id==='snow'||biome.id==='night'){ // 松树三层
+    const greens=biome.id==='snow'?['#2e7d5b','#35916a','#3fa578']:['#1f4a3a','#27604a','#2f7358'];
+    for(let k=0;k<3;k++){
+      const wdt=(34-k*8)*sc, top=sy-(78-k*20)*sc, bot=sy-(26+k*2)*sc-(2-k)*14*sc;
+      ctx.fillStyle=greens[k]; ctx.beginPath();
+      ctx.moveTo(sx-wdt/2,bot); ctx.lineTo(sx,top); ctx.lineTo(sx+wdt/2,bot);
+      ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    if(biome.id==='snow'){ ctx.fillStyle='rgba(255,255,255,0.9)';
+      ctx.beginPath(); ctx.ellipse(sx,sy-76*sc,9*sc,5*sc,0,0,6.283); ctx.fill(); }
+  }else{ // 圆冠树三团
+    const greens=biome.id==='rain'?['#2f8f57','#37a565','#45ba74']:['#3da35d','#4cb96e','#63cc82'];
+    const blobs=[[0,-58,27],[-21,-42,19],[21,-42,19],[0,-38,22]];
+    blobs.forEach((bl,bi)=>{ ctx.fillStyle=greens[bi%3];
+      ctx.beginPath(); ctx.arc(sx+bl[0]*sc,sy+bl[1]*sc,bl[2]*sc,0,6.283); ctx.fill(); ctx.stroke(); });
+    if(r>0.72){ ctx.fillStyle='#e5484d'; // 果子
+      for(let k=0;k<5;k++){ ctx.beginPath();
+        ctx.arc(sx+((k*37)%41-20)*sc,sy-(38+((k*23)%34))*sc,3.6*sc,0,6.283); ctx.fill(); } }
+  }
+}
 function drawProps(biome,toSx,toSy,now){
-  const seg=260, i0=Math.floor((camX-100)/seg), i1=Math.ceil((camX+W+100)/seg);
+  const seg=175, i0=Math.floor((camX-120)/seg), i1=Math.ceil((camX+W+120)/seg);
   ctx.textAlign='center'; ctx.textBaseline='bottom';
   for(let i=i0;i<=i1;i++){
     if(i<1) continue;
-    const r=segHash(i), x=i*seg+r*150;
-    if(x>terrain.destX-160) continue;
-    const y=terrain.height(x);
-    if(r<0.62){ ctx.font=(34+r*30)+'px serif'; ctx.fillText(biome.tree,toSx(x),toSy(y)+8); }
-    else if(r<0.78){ ctx.font='26px serif'; ctx.fillText(biome.id==='snow'?'⛄':biome.id==='desert'?'🦂':biome.id==='volcano'?'🔥':'🌼',toSx(x),toSy(y)+6); }
+    const r=segHash(i), r2=segHash(i*13+5), x=i*seg+r*105;
+    if(x>terrain.destX-150) continue;
+    const y=terrain.height(x), sx=toSx(x), sy=toSy(y)+7;
+    if(r<0.5){ drawTreeProp(biome,sx,sy,0.78+r2*0.55,r2); }
+    else if(r<0.66){ // 岩石
+      const sc=0.7+r2*0.8;
+      ctx.fillStyle=biome.id==='snow'?'#c9d9e8':biome.id==='volcano'?'#4a3038':'#9aa3a8';
+      ctx.strokeStyle='rgba(58,36,24,0.7)'; ctx.lineWidth=3; ctx.lineJoin='round';
+      ctx.beginPath();
+      ctx.moveTo(sx-24*sc,sy); ctx.lineTo(sx-15*sc,sy-20*sc); ctx.lineTo(sx+2*sc,sy-27*sc);
+      ctx.lineTo(sx+19*sc,sy-15*sc); ctx.lineTo(sx+25*sc,sy); ctx.closePath();
+      ctx.fill(); ctx.stroke();
+      ctx.strokeStyle='rgba(255,255,255,0.45)'; ctx.lineWidth=2.4;
+      ctx.beginPath(); ctx.moveTo(sx-13*sc,sy-18*sc); ctx.lineTo(sx+1*sc,sy-24*sc); ctx.stroke();
+    }
+    else if(r<0.84){ // 灌木/花丛/雪人
+      if(biome.id==='snow'&&r2>0.55){ ctx.font='30px serif'; ctx.fillText('⛄',sx,sy+2); }
+      else{
+        const cols=biome.id==='desert'?['#c98a4b','#e0aa6e']:biome.id==='volcano'?['#5a3438','#7a4438']:
+          biome.id==='night'?['#2f6e52','#3a8563']:['#4cb96e','#63cc82'];
+        ctx.strokeStyle='rgba(58,36,24,0.6)'; ctx.lineWidth=2.6;
+        [[-14,0,13],[2,-7,16],[16,0,12]].forEach((bl,bi)=>{
+          ctx.fillStyle=cols[bi%2]; ctx.beginPath();
+          ctx.arc(sx+bl[0],sy+bl[1]-8,bl[2],0,6.283); ctx.fill(); ctx.stroke(); });
+        if(biome.id==='hills'||biome.id==='rain'){
+          const fc=['#ff7bac','#ffd23f','#ffffff'];
+          for(let k=0;k<6;k++){ ctx.fillStyle=fc[k%3]; ctx.beginPath();
+            ctx.arc(sx-18+((k*29)%38),sy-10-((k*17)%16),3.2,0,6.283); ctx.fill(); }
+        }
+      }
+    }
+    else{ // 木栅栏
+      ctx.fillStyle='#a0714a'; ctx.strokeStyle='rgba(58,36,24,0.7)'; ctx.lineWidth=2.4;
+      for(let k=0;k<3;k++){ roundRect(sx-30+k*26,sy-30,7,30,2); ctx.fill(); ctx.stroke(); }
+      roundRect(sx-36,sy-25,80,6,3); ctx.fill(); ctx.stroke();
+      roundRect(sx-36,sy-13,80,6,3); ctx.fill(); ctx.stroke();
+    }
     // 里程牌
-    if(i%4===0){ const m=Math.round(x/PX_PER_M);
-      ctx.fillStyle='#8a6238'; ctx.fillRect(toSx(x)-3,toSy(y)-34,6,34);
-      ctx.fillStyle='#fff6e3'; roundRect(toSx(x)-26,toSy(y)-58,52,26,7); ctx.fill();
+    if(i%5===0){ const m=Math.round(x/PX_PER_M);
+      ctx.fillStyle='#8a6238'; ctx.fillRect(sx-3,sy-36,6,36);
+      ctx.fillStyle='#fff6e3'; roundRect(sx-27,sy-62,54,27,7); ctx.fill();
       ctx.strokeStyle='#3a2418'; ctx.lineWidth=2.5; ctx.stroke();
       ctx.fillStyle='#3a2418'; ctx.font='900 14px sans-serif'; ctx.textBaseline='middle';
-      ctx.fillText(m+'m',toSx(x),toSy(y)-44); ctx.textBaseline='bottom'; }
+      ctx.fillText(m+'m',sx,sy-48); ctx.textBaseline='bottom'; }
   }
-  for(const r of (terrain.ramps||[])){ const sx=toSx(r.x-30);
-    if(sx>-80&&sx<W+80){ ctx.font='34px serif'; ctx.textAlign='center'; ctx.textBaseline='bottom';
-      ctx.fillText('🚀',sx,toSy(terrain.height(r.x-30))-6); } }
+  for(const r of (terrain.ramps||[])){ const sx=toSx(r.x-46);
+    if(sx>-90&&sx<W+90){ const sy=toSy(terrain.height(r.x-46));
+      // 飞跃台条纹警示板+火箭牌
+      ctx.save(); ctx.translate(sx,sy-4); ctx.rotate(-0.5);
+      for(let k=0;k<4;k++){ ctx.fillStyle=k%2?'#3a2418':'#ffd23f';
+        ctx.fillRect(-34+k*17,-9,17,9); }
+      ctx.restore();
+      ctx.font='32px serif'; ctx.textAlign='center'; ctx.textBaseline='bottom';
+      ctx.fillText('🚀',sx,sy-16+Math.sin(now/300)*3); } }
   // 起点牌 + 分叉牌
   sign(toSx(150),toSy(terrain.height(150)),'🏁 '+(lang==='en'?'START':'出发'));
   if(run) sign(toSx(760),toSy(terrain.height(760)),run.fork?'⚡ '+(lang==='en'?'RISKY':'险路'):'🛣️ '+(lang==='en'?'SAFE':'稳路'));
@@ -1004,7 +1253,8 @@ function drawStationsFinish(biome,toSx,toSy,now){
 }
 function drawCargo(toSx,toSy){
   for(const b of cargo){
-    const sx=toSx(b.x), sy=toSy(b.y);
+    const shakeX=(b.warn>0.3&&!b.lost)?Math.sin(performance.now()/34+b.col*2)*2.6:0;
+    const sx=toSx(b.x)+shakeX, sy=toSy(b.y);
     if(sx<-60||sx>W+60) continue;
     ctx.save(); ctx.translate(sx,sy); ctx.rotate(-b.angle);
     ctx.globalAlpha=b.lost?0.55:1;
@@ -1014,8 +1264,13 @@ function drawCargo(toSx,toSy){
     ctx.beginPath(); ctx.moveTo(-10,0); ctx.lineTo(10,0); ctx.moveTo(0,-10); ctx.lineTo(0,10); ctx.stroke();
     ctx.font='14px serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
     ctx.fillText(b.icon,0,1);
+    if(!b.loose&&!b.lost){ // 绑带(货厢升级后更粗)
+      ctx.fillStyle='#e5484d';
+      ctx.fillRect(-10,-2.5-save.up.bed*0.35,20,5+save.up.bed*0.7);
+      ctx.fillStyle='#ffd23f'; ctx.fillRect(-2.5,-3.5-save.up.bed*0.35,5,7+save.up.bed*0.7);
+    }
     ctx.restore(); ctx.globalAlpha=1;
-    if(b.riskArmed&&!b.lost){ ctx.font='22px serif'; ctx.textAlign='center';
+    if((b.warn>0.3||b.riskArmed)&&!b.lost){ ctx.font='22px serif'; ctx.textAlign='center';
       ctx.fillText('⚠️',sx,sy-30+Math.sin(performance.now()/90)*3); }
   }
 }
@@ -1401,7 +1656,7 @@ $('rescueBtn').onclick=()=>{ initAudio(); SFX.click();
   if(mode!=='play'||!run) return;
   const rdx=Math.max(160,run.safeX)-car.x;
   car.x+=rdx; car.y=terrain.height(car.x)+46;
-  for(const b of cargo){ if(!b.lost){ b.x+=rdx; b.y=car.y+20; b.vx=0; b.vy=0; } }
+  for(const b of cargo){ if(!b.lost){ b.x+=rdx; b.y=car.y+20; b.vx=0; b.vy=0; b.loose=false; b.warn=0; } }
   car.vx=0; car.vy=0; car.angle=Math.atan(terrain.slope(car.x)); car.angVel=0;
   car.roofTime=0; car.strand=0; run.stuckTime=0; run.stuckHinted=false; run.rescueCd=12;
   run.progX=car.x; run.progTimer=0;
@@ -1474,7 +1729,7 @@ window.gameState=function(){
     airAngle:car?+car.airAngle.toFixed(2):0,
     slope:terrain&&car?+terrain.slope(car.x).toFixed(2):0,
     slopeAhead:terrain&&car?+terrain.slope(car.x+260).toFixed(2):0,
-    stuck:run?+run.stuckTime.toFixed(1):0,crashReason:crashReason,
+    stuck:run?+run.stuckTime.toFixed(1):0,crashReason:crashReason,physTime:run?+run.physTime.toFixed(1):0,maxAir:run?+run.maxAir.toFixed(2):0,loose:cargo.filter(b=>!b.lost&&b.loose).length,warnMax:+Math.max(0,...cargo.map(b=>b.warn||0)).toFixed(2),strap:+stats().strap.toFixed(2),
     rampAhead:(terrain&&terrain.ramps&&car)?(function(){for(const r of terrain.ramps)if(r.x>car.x-40)return Math.round(r.x-car.x);return -1;})():-1};
 };
 if(IS_TEST) window.__hh={newRun:newRun,toMenu:toMenu,
@@ -1486,7 +1741,7 @@ if(IS_TEST) window.__hh={newRun:newRun,toMenu:toMenu,
   teleport:function(x){ if(car&&terrain){ const dx=x-car.x; car.x=x; car.y=terrain.height(x)+46; car.vx=0; car.vy=0;
     car.angle=Math.atan(terrain.slope(x)); car.angVel=0; if(run)run.maxX=Math.max(run.maxX,x);
     for(const b of cargo){ if(!b.lost){ b.x+=dx; b.y=car.y+20; b.vx=0; b.vy=0; } } } },
-  setInput:function(g,b){ input.gas=!!g; input.brake=!!b; },
+  setInput:function(g,b){ input.gas=!!g; input.brake=!!b; },setTimeScale:function(v){ timeScale=v; slowTimer=0; },
   steepX:function(){ for(let x=900;x<terrain.destX-900;x+=40) if(terrain.slope(x)>0.72) return x; return 2000; },
   settle:settleCoins,cargo:function(){return cargo.map(b=>({x:Math.round(b.x),y:Math.round(b.y),lost:b.lost}));}};
 document.documentElement.lang=lang;
