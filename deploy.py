@@ -71,6 +71,7 @@ def main():
     print("repo:", "created" if r.get("id") else "already exists")
     source = [("index.html", os.path.join(ROOT, "index.html")),
               ("SPEC.md", os.path.join(ROOT, "SPEC.md")),
+              ("ART_BIBLE.md", os.path.join(ROOT, "ART_BIBLE.md")),
               ("deploy.py", os.path.join(ROOT, "deploy.py"))]
     push_tree(owner, source, "main", "Hill Haul source")
     push_tree(owner, [("index.html", os.path.join(ROOT, "index.html"))],
